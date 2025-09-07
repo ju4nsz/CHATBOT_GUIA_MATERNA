@@ -1,0 +1,48 @@
+services:
+  db:
+    image: postgres:17
+    container_name: gm_postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: postgres
+      POSTGRES_DB: guiamaterna
+    ports:
+      - "127.0.0.1:5433:5432"
+    volumes:
+      - gm_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d guiamaterna"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  pgadmin:
+    image: dpage/pgadmin4:8
+    container_name: gm_pgadmin
+    restart: unless-stopped
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@example.com
+      PGADMIN_DEFAULT_PASSWORD: admin
+      PGADMIN_CONFIG_SERVER_MODE: 'False'
+    ports:
+      - "127.0.0.1:5051:80"
+    depends_on:
+      db:
+        condition: service_healthy
+    volumes:
+      - gm_pgadmin:/var/lib/pgadmin
+
+  ollama:
+    image: ollama/ollama:latest
+    container_name: gm_ollama
+    ports:
+      - "127.0.0.1:11434:11434"
+    volumes:
+      - ollama_models:/root/.ollama
+    restart: unless-stopped
+
+volumes:
+  gm_pgdata:
+  gm_pgadmin:
+  ollama_models:
