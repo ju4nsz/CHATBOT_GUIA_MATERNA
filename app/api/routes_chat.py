@@ -13,7 +13,6 @@ def chat_ask(
     claims: dict = Depends(require_any_jwt),
     db: Session = Depends(get_db),
 ):
-    print(claims) # Info del usuario autenticado.
     svc = ChatService(db)
     reply, meta = svc.ask(claims["sub"], payload.message)
     return ChatResponse(reply=reply)

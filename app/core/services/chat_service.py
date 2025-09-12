@@ -48,7 +48,6 @@ class ChatService:
         reply = self.generate_reply(clean)
 
         # Si el chat intenta enviar un diagnóstico/tratamiento se envía un output forzado.
-        # TODO: averiguar la forma para que el LLM reciba instrucciones claras de que no debe actuar como un doctor, solo como guía
         reply = guardrails.enforce_output(reply)
 
         # Metadata inicial.
