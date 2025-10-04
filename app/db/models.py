@@ -15,6 +15,7 @@ class Usuario(Base):
     __tablename__ = "usuarios"
     id = Column(Integer, primary_key=True, autoincrement=True)
     usuario = Column(String(50), unique=True, nullable=False)  # seudónimo
+    correo = Column(String(250), unique=True, nullable=False)
     rol = Column(Enum(RolUsuario), nullable=False)
     hash_contrasena = Column(String(200), nullable=True)  # opcional
     creado_fecha = Column(TIMESTAMP, default=datetime.utcnow, nullable=False)

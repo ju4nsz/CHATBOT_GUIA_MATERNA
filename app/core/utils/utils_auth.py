@@ -1,10 +1,24 @@
-import os, time, jwt
-from fastapi import HTTPException, Security
+import os, time, jwt, bcrypt
+from fastapi import Security
 from fastapi.security import HTTPBearer, HTTPAuthorizationCredentials
+from fastapi.exceptions import HTTPException
 
-SECRET = os.getenv("ANON_JWT_SECRET", "change_me_dev_only")
+SECRET = os.getenv("JWT_SECRET", "secret_dev")
 EXP_TIME = int(os.getenv("JWT_EXP_TIME_TOKEN", "3600"))
 ALG = "HS256"
+
+def normalize_email(email: str) -> str:
+    return (email or "").strip().lower()
+
+def hash_password(password: str) -> str:
+    return bcrypt.hashpw(password.encode("utf-8"), bcrypt.gensalt()).decode("utf-8")
+
+def verify_password(password: str, hashed: str) -> bool:
+    return bcrypt.checkpw(password.encode("utf-8"), hashed.encode("utf-8"))
+
+def create_jwt(user_id: int, role: str = "paciente") -> str:
+    payload = {"sub": str(user_id), "role": role, "exp": int(time.time()) + EXP_TIME}
+    return jwt.encode(payload, SECRET, algorithm=ALG)
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
