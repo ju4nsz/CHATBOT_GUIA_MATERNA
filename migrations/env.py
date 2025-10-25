@@ -17,6 +17,16 @@ if config.config_file_name is not None:
 
 # Importar metadata de los modelos
 from app.db.database import Base
+
+from app.db.models import (
+    Usuario,
+    Paciente,
+    ObservacionPaciente,
+    InteraccionChatbot,
+    TipoAlerta,
+    AlertaClinica,
+)
+
 target_metadata = Base.metadata
 
 # --- Configurar URL desde variable de entorno ---
