@@ -75,3 +75,6 @@ class PacienteService:
             self.db.rollback()
             print(e)
             raise HTTPException(status_code=500, detail="Error al crear el paciente.")
+
+    def list_detalle(self, limit: int | None = 50, offset: int | None = 0):
+        return self.paciente_repo.list_pacientes_detalle(limit=limit, offset=offset)
